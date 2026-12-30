@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أطلس العود الإندونيسي</title>
+<meta name="claude:search" content="أطلس عربي تفاعلي لغابات العود (gaharu, agarwood) في إندونيسيا. خريطة للأرخبيل تضغط فيها على الجزر والغابات فتظهر بطاقة كل موقع: الجزيرة والمقاطعة ونوع الشجرة والمصدر، مع أنواع الأكويلاريا والجيرينوبس، خط زمني للتجارة، مقارنة بين الجزر، لعبة تبحث فيها عن الشجرة المصابة وتستخرج عودها، واختبار للخبرة. تصميم داكن بالذهبي ودخان بخور متحرك.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero" id="top">
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <p class="eyebrow">من ظلمة الغابة إلى جمر المبخرة</p>
+    <h1>أطلس العود الإندونيسي</h1>
+    <p class="lede">سبعة عشر ألف جزيرة، وفي قلب بعضها شجرة مجروحة تصنع أغلى عطر في الدنيا. هذه غاباتها موقعاً موقعاً، بأنواعها وتواريخها ومصادرها.</p>
+    <div class="hero-act">
+      <a class="ghost gold" href="#journey">ادخل الغابة وابحث عن العود</a>
+      <a class="ghost" href="#atlas">ادخل الخريطة</a>
+    </div>
+    <dl class="stats" id="heroStats"></dl>
+  </div>
+</header>
+
+<nav class="rail" aria-label="أقسام الأطلس">
+  <a href="#atlas">الخريطة</a>
+  <a href="#species">الأنواع</a>
+  <a href="#time">نهر الزمن</a>
+  <a href="#journey">رحلة الجامع</a>
+  <a href="#secret">سر الشجرة</a>
+  <a href="#compare">المقارنة</a>
+  <a href="#majlis">مجلس الخبرة</a>
+  <a href="#sources">المصادر</a>
+</nav>
+
+<main>
+
+<section id="atlas" class="sec">
+  <div class="sec-head">
+    <h2>الخريطة الحية</h2>
+    <p>اختر جزيرة ثم اضغط على أي موقع. الدائرة الذهبية غابة أو موطن طبيعي، والحلقة مركز تجارة. والخط المتقطع يعني أن الموقع نفسه غير موثّق: إما اسم من عُرف السوق، أو مقاطعة لها حصة رسمية دون غابة مسمّاة. وكلمة «موثّق» تعني أن المصدر ذكر الموقع بما في البطاقة، وليست كل بطاقة تثبت وجود غابة منتجة.</p>
+  </div>
+  <div class="chips" id="islChips" role="tablist" aria-label="الجزر"></div>
+  <div class="filters" role="group" aria-label="نوع الموقع">
+    <button type="button" class="f on" data-f="all">الكل</button>
+    <button type="button" class="f" data-f="w">غابة طبيعية</button>
+    <button type="button" class="f" data-f="t">مركز تجارة</button>
+  </div>
+  <div class="atlas-grid">
+    <div class="map-wrap">
+      <svg id="map" viewBox="0 0 1000 383" role="img" aria-label="خريطة إندونيسيا ومواقع العود">
+        <g id="gProv"></g>
+        <g id="gLbl"></g>
+        <g id="gPts"></g>
+      </svg>
+      <div class="legend" aria-hidden="true">
+        <span><i class="lg w"></i>غابة طبيعية</span>
+        <span><i class="lg t"></i>مركز تجارة</span>
+        <span><i class="lg m"></i>الموقع غير موثّق</span>
+      </div>
+    </div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="place-list" id="placeList"></div>
+</section>
+
+<section id="species" class="sec">
+  <div class="sec-head">
+    <h2>ثلاثة عشر نوعاً، ومجموعتان في السوق</h2>
+    <p>الجهات الرسمية تقسم العود الإندونيسي إلى مجموعتين: «مالاكنسيس» في الغرب (سومطرة وكاليمنتان)، و«فيلاريا» في الشرق ومعها أنواع الجيرينوبس.</p>
+  </div>
+  <div class="sp-grid" id="spGrid"></div>
+</section>
+
+<section id="time" class="sec">
+  <div class="sec-head">
+    <h2>نهر الزمن</h2>
+    <p>من كتب الجغرافيين العرب إلى حصص سايتس.</p>
+  </div>
+  <ol class="river" id="river"></ol>
+</section>
+
+<section id="journey" class="sec">
+  <div class="sec-head">
+    <h2>رحلة الجامع</h2>
+    <p>ادخل الغابة كما يدخلها جامع العود: ابحث عن الشجرة المصابة بعلاماتها، اختبرها بالساطور، خذ عودها، نظّفه، وافرزه.</p>
+  </div>
+  <div class="jr" id="jr"></div>
+</section>
+
+<section id="secret" class="sec">
+  <div class="sec-head">
+    <h2>سر الشجرة</h2>
+    <p>الشجرة السليمة خشبها أبيض لا رائحة له. العود هو ما تصنعه الشجرة حين تُجرح. حرّك السنين وشاهد.</p>
+  </div>
+  <div class="secret">
+    <canvas id="trunk" width="560" height="560" aria-label="مقطع في جذع شجرة العود يتغيّر مع السنين"></canvas>
+    <div class="secret-side">
+      <label for="yrs">عمر الجرح: <b id="yrsOut">0</b> سنة</label>
+      <input type="range" id="yrs" min="0" max="15" step="1" value="0">
+      <p class="stage" id="stage"></p>
+      <ul class="facts">
+        <li><b>غوبال</b> (gubal): القلب الأسود المشبع بالدهن، الدرجة الأولى.</li>
+        <li><b>كيميدانغان</b> (kemedangan): الخشب الأخف دهناً، الدرجة الثانية.</li>
+        <li>في غونونغ بالونغ وُجد العود في نصف الأشجار فقط، وفي المرتفعات أكثر من المنخفضات.</li>
+        <li>في كاليمنتان الغربية سنة 1996 كانت الدرجات: سوبر A و B و C، ثم ساباك، ثم كيميدانغان، ثم تيري.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="sec">
+  <div class="sec-head">
+    <h2>جزيرة أمام جزيرة</h2>
+    <p>أرقام من المصادر فقط. ما لم نجد له رقماً منشوراً تركناه فارغاً.</p>
+  </div>
+  <div class="cmp-pick">
+    <label for="cmpA">الأولى</label><select id="cmpA"></select>
+    <label for="cmpB">الثانية</label><select id="cmpB"></select>
+  </div>
+  <div class="cmp" id="cmp"></div>
+</section>
+
+<section id="majlis" class="sec">
+  <div class="sec-head">
+    <h2>مجلس الخبرة</h2>
+    <p>عشرة أسئلة من هذا الأطلس. في آخرها لقبك وشهادتك.</p>
+  </div>
+  <div class="quiz" id="quiz"></div>
+</section>
+
+<section id="sources" class="sec">
+  <div class="sec-head">
+    <h2>المصادر</h2>
+    <p>كل بطاقة في الأطلس تحمل رقم مصدرها. مواقع النقاط على الخريطة تقريبية لتوضيح المنطقة لا لتحديد الإحداثيات.</p>
+  </div>
+  <ol class="src" id="srcList"></ol>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>أطلس العود الإندونيسي. جُمعت مادته من دراسات علمية ووثائق رسمية إندونيسية ودولية، ومن عُرف السوق حيث نُصّ على ذلك.</p>
+</footer>
+
+<script src="map.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="journey.js"></script>
+</body>
+</html>
