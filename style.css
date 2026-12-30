@@ -241,3 +241,4 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
 .jr-endimg { width: 100%; height: 170px; object-fit: cover; border-radius: 10px; }
 .jr-trunk { stroke: rgba(0,0,0,.45); stroke-width: 1; }
 @media (prefers-reduced-motion: reduce) { .hero::before, .jr-bg { animation: none; } }
+.jr-chip { outline: 1px solid rgba(230,207,154,.55); box-shadow: 0 0 0 12px rgba(235,229,214,.10), 0 0 46px rgba(230,207,154,.45), 0 10px 30px rgba(0,0,0,.6); }

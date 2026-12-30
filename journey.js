@@ -110,7 +110,7 @@
     bx.fillStyle = gr; blob(bx, core); bx.fill();
     bx.strokeStyle = 'rgba(0,0,0,.35)'; for (let i = 0; i < 26; i++) { bx.beginPath(); bx.moveTo(150 + i * 5, 190 + (i * 17 % 44)); bx.lineTo(160 + i * 5, 196 + (i * 17 % 44)); bx.stroke(); }
     tx.fillStyle = '#e4d8b4'; blob(tx, 150); tx.fill(); tx.strokeStyle = 'rgba(150,125,80,.5)'; for (let i = 0; i < 40; i++) { tx.beginPath(); tx.moveTo(40, 100 + i * 6); tx.bezierCurveTo(150, 92 + i * 6, 280, 110 + i * 6, 390, 98 + i * 6); tx.stroke(); }
-    tx.globalCompositeOperation = 'destination-in'; tx.fillStyle = '#000'; blob(tx, 150); tx.fill(); tx.globalCompositeOperation = 'destination-out';
+    tx.globalCompositeOperation = 'destination-in'; tx.fillStyle = '#000'; blob(tx, 150); tx.fill(); tx.globalCompositeOperation = 'destination-out'; tx.strokeStyle = '#000'; tx.fillStyle = '#000';
     const mask = document.createElement('canvas'); mask.width = mask.height = W; const mx = mask.getContext('2d'); mx.fillStyle = '#000'; blob(mx, core); mx.fill();
     const md = mx.getImageData(0, 0, W, W).data, pts = []; for (let y = 0; y < W; y += 6) for (let x = 0; x < W; x += 6) if (md[(y * W + x) * 4 + 3] > 0) pts.push([x, y]);
     const draw = () => { cx.clearRect(0, 0, W, W); cx.drawImage(base, 0, 0); cx.drawImage(top, 0, 0); };
@@ -118,7 +118,7 @@
     const measure = () => { const d = tx.getImageData(0, 0, W, W).data; let n = 0; for (const [x, y] of pts) if (d[(y * W + x) * 4 + 3] < 40) n++; pct = Math.round(n / pts.length * 100); w.querySelector('#jrPct').textContent = pct; w.querySelector('#jrNext').disabled = pct < 60; };
     let down = false, last = null;
     const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * W / r.width, (e.clientY - r.top) * W / r.height]; };
-    const scrape = e => { const p = pos(e); tx.lineWidth = 34; tx.lineCap = 'round'; tx.beginPath(); tx.moveTo(...(last || p)); tx.lineTo(...p); tx.stroke(); last = p; draw(); };
+    const scrape = e => { const p = pos(e); tx.lineWidth = 46; tx.lineCap = 'round'; tx.beginPath(); tx.moveTo(...(last || p)); tx.lineTo(...p); tx.stroke(); last = p; draw(); };
     cv.addEventListener('pointerdown', e => { down = true; last = null; cv.setPointerCapture(e.pointerId); scrape(e); });
     cv.addEventListener('pointermove', e => { if (down) scrape(e); });
     cv.addEventListener('pointerup', () => { down = false; measure(); });
