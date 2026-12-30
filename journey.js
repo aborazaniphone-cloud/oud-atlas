@@ -128,11 +128,13 @@
   }
 
   // ───── 3. الفرز ─────
-  const GR = [{ k: 2, n: 'سوبر (غوبال)', d: 'أسود ثقيل مشبع بالدهن' }, { k: 1, n: 'كيميدانغان', d: 'بنّي، دهنه أخف' }, { k: 0, n: 'تيري', d: 'رقائق فاتحة قليلة الدهن' }];
+  const GR = [{ k: 4, n: 'تريبل سوبر' }, { k: 3, n: 'دبل سوبر' }, { k: 2, n: 'سوبر' }, { k: 1, n: 'AB' }, { k: 0, n: 'أقل من AB' }];
+  const CORE = ['#a88a58', '#6b4a26', '#3a2312', '#1c1009', '#0d0704'], RIM = ['#e0cfa2', '#b89a66', '#8a6233', '#5a3a1c', '#3a2312'], FILL = [26, 48, 66, 80, 92];
+  const paint = k => `radial-gradient(circle at 40% 40%, ${CORE[k]} 0 ${FILL[k]}%, ${RIM[k]} 100%)`;
   function sort() {
-    if (!st.sort) { const rich = st.got.includes(2); st.sort = { i: 0, ok: 0, items: (rich ? [2, 1, 0, 2, 1, 1, 0, 2] : [1, 0, 1, 0, 1, 0, 1, 0]).map((k, j) => ({ k, id: j })) }; }
-    const q = st.sort, it = q.items[q.i], col = ['#b89a66', '#5a3a1c', '#150c06'][it.k], col2 = ['#e0cfa2', '#8a6233', '#3a2312'][it.k];
-    const w = H(`<div class="jr-grid"><div class="jr-scene pad par"><img class="jr-bg dim" src="img/sort.jpg" alt=""><div class="jr-chip" style="background:radial-gradient(circle at 40% 40%, ${col} 0 ${it.k === 2 ? 78 : it.k ? 50 : 22}%, ${col2} 100%)"></div>${CAP}</div><div class="jr-card"><h3>القطعة ${q.i + 1} من ${q.items.length}: في أي سلة؟</h3><p>التاجر يفرز بالعين واليد: اللون والثقل. في كاليمنتان الغربية سنة 1996 كانت الدرجات تنزل من «سوبر» إلى «ساباك» ثم «كيميدانغان» ثم «تيري».</p><div class="jr-act col">${GR.map(g => `<button type="button" data-k="${g.k}"><b>${g.n}</b><small>${g.d}</small></button>`).join('')}</div><p class="jr-res" id="jrFb"></p></div></div>`).firstChild;
+    if (!st.sort) { const rich = st.got.includes(2); st.sort = { i: 0, ok: 0, items: (rich ? [4, 2, 3, 0, 4, 1, 3, 2] : [2, 1, 0, 1, 2, 0, 1, 1]).map((k, j) => ({ k, id: j })) }; }
+    const q = st.sort, it = q.items[q.i];
+    const w = H(`<div class="jr-grid"><div class="jr-scene pad par"><img class="jr-bg dim" src="img/sort.jpg" alt=""><div class="jr-chip" style="background:${paint(it.k)}"></div>${CAP}</div><div class="jr-card"><h3>القطعة ${q.i + 1} من ${q.items.length}: في أي سلة؟</h3><p>التاجر يفرز بالعين واليد: كلما كانت القطعة أغمق وأثقل علت درجتها. طابق لون القطعة مع الدرجة. أسماء الدرجات من عُرف سوق العود.</p><div class="jr-act col">${GR.map(g => `<button type="button" data-k="${g.k}"><i class="jr-sw" style="background:${paint(g.k)}"></i><b>${g.n}</b></button>`).join('')}</div><p class="jr-res" id="jrFb"></p></div></div>`).firstChild;
     w.querySelector('.jr-act').addEventListener('click', e => {
       const b = e.target.closest('button'); if (!b || b.disabled) return; const ok = +b.dataset.k === it.k; if (ok) q.ok++;
       w.querySelectorAll('.jr-act button').forEach(x => x.disabled = true);
@@ -145,10 +147,10 @@
   // ───── 4. الحصيلة ─────
   function end() {
     const q = st.sort, rich = st.got.includes(2);
-    const w = H(`<div class="jr-end"><img class="jr-endimg" src="img/river.jpg" alt=""><h3>${rich ? 'رجعتَ بعود ثقيل' : 'رجعتَ بكيميدانغان'}</h3>
+    const w = H(`<div class="jr-end"><img class="jr-endimg" src="img/river.jpg" alt=""><h3>${rich ? 'رجعتَ بعود ثقيل' : 'رجعتَ بعود من الدرجات الأدنى'}</h3>
       <dl class="kv"><dt>أشجار فيها عود وجدتَها</dt><dd>${st.got.length} من 3</dd><dt>أشجار قطعتَها</dt><dd>${st.felled}</dd><dt>نظافة الكشط</dt><dd>${st.clean}%</dd><dt>الفرز الصحيح</dt><dd>${q.ok} من ${q.items.length}</dd></dl>
       <p>${st.felled ? 'قطعتَ الشجرة كلها. هذا ما جرى في غونونغ بالونغ: في موجة 1991 قُطع نحو ثلاثة أرباع الأشجار، ونصفها لم يكن فيه عود.' : 'أخذتَ العود وتركتَ الأشجار قائمة، كما يفعل البينان كثيراً: يقطعون الخشب الدهني وحده.'}</p>
-      <p>عند البيع، التاجر في الغالب يعطي الخليط كله درجة واحدة متوسطة، ولهذا يبيع الجامعون قطع الدرجة الأولى وحدها. في كاليمنتان الغربية سنة 1996 كان الوسيط يدفع 200 إلى 300 دولار لكيلو «سوبر A». ويخرج الجامعون في مجموعات من واحد إلى خمسة أقارب يتقاسمون التكلفة والربح بالتساوي.</p>
+      <p>عند البيع، التاجر في الغالب يعطي الخليط كله درجة واحدة متوسطة، ولهذا يبيع الجامعون قطع الدرجة الأولى وحدها. في كاليمنتان الغربية سنة 1996 كان الوسيط يدفع 200 إلى 300 دولار لكيلو أعلى درجة. ويخرج الجامعون في مجموعات من واحد إلى خمسة أقارب يتقاسمون التكلفة والربح بالتساوي.</p>
       <p class="refs">المصدر: دونوفان وبوري 2004، باولي وزملاؤه 2001، تقرير TRAFFIC. انظر <a href="#sources">المصادر</a>.</p>
       <div class="jr-act"><button type="button" class="go" id="jrAgain">ادخل الغابة من جديد</button></div></div>`).firstChild;
     w.querySelector('#jrAgain').addEventListener('click', () => { reset(); forest(); });
